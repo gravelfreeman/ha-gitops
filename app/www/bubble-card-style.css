@@ -1,0 +1,9 @@
+/* Applies Bubble Card surfaces and icon accents to Home Assistant cards. */
+home-assistant {
+  --ha-card-background: var(--bubble-main-background-color, var(--background-color-2, var(--secondary-background-color))) !important;
+  --ha-card-border-radius: var(--bubble-border-radius, calc(var(--row-height, 56px) / 2)) !important;
+  --ha-card-box-shadow: var(--bubble-box-shadow, none) !important;
+  --bubble-secondary-background-color: color-mix(in srgb, var(--primary-color) 18%, var(--ha-card-background));
+  --bubble-light-color: var(--state-light-active-color, var(--amber-color));
+  --state-inactive-color: var(--primary-color) !important;
+}

@@ -1,0 +1,32 @@
+# ha-gitops
+ha_state_slider_fill:
+  name: Fill des sliders selon l'etat HA
+  version: "1.0"
+  is_global: true
+  code: |
+    {% if entity and entity.startswith('light.') %}
+      {% set fill_color = 'var(--state-light-active-color)' if is_state(entity, 'on') else 'var(--state-inactive-color)' %}
+    {% elif entity and entity.startswith('climate.') %}
+      {% set mode = states(entity) %}
+      {% set climate_colors = {
+        'heat': 'var(--state-climate-heat-color)',
+        'cool': 'var(--state-climate-cool-color)',
+        'dry': 'var(--state-climate-dry-color)',
+        'auto': 'var(--state-climate-auto-color)',
+        'fan_only': 'var(--state-climate-fan_only-color)',
+        'heat_cool': 'var(--state-climate-heat-cool-color)'
+      } %}
+      {% set fill_color = climate_colors.get(mode, 'var(--state-inactive-color)') %}
+    {% endif %}
+    {% if entity and (entity.startswith('light.') or entity.startswith('climate.')) %}
+    .bubble-icon {
+      color: {{ fill_color }} !important;
+      filter: drop-shadow(0 0 5px color-mix(in srgb, {{ fill_color }} 65%, transparent)) !important;
+      transition: filter 0.3s ease-in-out !important;
+    }
+    .bubble-range-fill {
+      background: color-mix(in srgb, {{ fill_color }} 18%, transparent) !important;
+      opacity: 1 !important;
+      transition: all 0.5s ease-in-out, background 0s, background-color 0s, opacity 0s, filter 0s !important;
+    }
+    {% endif %}
